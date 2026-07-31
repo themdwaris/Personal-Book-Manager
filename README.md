@@ -176,16 +176,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 🗺️ Roadmap Ideas (not implemented yet)
-
-- [ ] Book cover image upload (Cloudinary)
-- [ ] Pagination / infinite scroll for large collections
-- [ ] Reading progress percentage
-- [ ] Export collection as CSV/PDF
-- [ ] Dark/light theme toggle
-
----
-
 ## 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).
