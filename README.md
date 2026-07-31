@@ -1,70 +1,199 @@
-# Shelf — Personal Book Manager
+# 📚 Shelf — Personal Book Manager
 
-MERN + Next.js (App Router) full-stack app. Frontend, backend (API routes), auth — sab kuch is hi Next.js project ke andar hai.
+A full-stack **MERN** application (with **Next.js** powering the frontend) that lets users sign up, log in, and manage their personal book collection — track what they want to read, are currently reading, or have completed.
 
-## Stack
+Built to feel intuitive, elegant, and quietly powerful — no clutter, just clarity.
 
-- **Frontend:** Next.js 14 (App Router, JavaScript) + Tailwind CSS + Framer Motion
-- **Backend:** Next.js API Routes (Node.js runtime)
-- **Database:** MongoDB (Mongoose)
-- **Auth:** JWT, httpOnly cookie mein store hota hai
+![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb)
+![JWT](https://img.shields.io/badge/Auth-JWT-orange?logo=jsonwebtokens)
+![TailwindCSS](https://img.shields.io/badge/Styling-TailwindCSS-38BDF8?logo=tailwindcss)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## Setup (local pe chalane ke liye)
+---
 
-1. Dependencies install karo:
-   ```bash
-   npm install
-   ```
+## ✨ Features
 
-2. `.env.example` ko `.env` (ya `.env.local`) mein copy karo aur values bharo:
-   ```bash
-   cp .env.example .env
-   ```
-   - `MONGODB_URI` — MongoDB Atlas ka connection string (ya local MongoDB: `mongodb://127.0.0.1:27017/book-manager`)
-   - `JWT_SECRET` — koi bhi random lamba string
+### 🔐 Authentication
+- Secure Sign up / Log in / Log out
+- Passwords hashed with **bcrypt**
+- **JWT** stored in an `HttpOnly` cookie (not accessible via client-side JS — safer against XSS)
+- Protected routes via Next.js `middleware.js`
+- Every API route independently re-verifies the JWT server-side
 
-3. Dev server chalao:
-   ```bash
-   npm run dev
-   ```
+### 📖 Book Collection
+- Add books with **title, author, tags, and reading status**
+- Edit or delete any book
+- Filter your collection by **tag**, **status**, or **search** (title/author)
+- Reading statuses:
+  - 📖 **Want to Read**
+  - 📘 **Reading**
+  - ✅ **Completed**
 
-4. Browser mein kholo: `http://localhost:3000`
+### 📊 Dashboard
+- Total book count at a glance
+- Breakdown by status (Want to Read / Reading / Completed)
+- One-click status updates directly from each book card
+- Clean, distraction-free layout — the data speaks for itself
 
-## Folder Structure
+### 🎨 UI/UX
+- Dark, glassmorphism-inspired design with an indigo/cyan accent palette
+- Smooth **Framer Motion** transitions (page load, modals, card animations)
+- Responsive layout — works on mobile, tablet, and desktop
+- Toast notifications for every action (success/error feedback)
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer      | Technology                                      |
+|------------|--------------------------------------------------|
+| Frontend   | Next.js 14 (App Router, JavaScript), React 18     |
+| Styling    | Tailwind CSS, Framer Motion                       |
+| Backend    | Next.js API Routes (Node.js runtime)              |
+| Database   | MongoDB + Mongoose                                |
+| Auth       | JWT (`jsonwebtoken`) + `HttpOnly` cookies         |
+| Password Hashing | bcryptjs                                     |
+| Notifications | react-hot-toast                               |
+| Icons      | lucide-react                                      |
+
+---
+
+## 📁 Project Structure
 
 ```
-app/
-  page.js                 -> Landing page
-  login/page.js           -> Login page
-  signup/page.js          -> Signup page
-  dashboard/page.js       -> Protected dashboard (books, stats, filters)
-  api/
-    auth/signup/route.js  -> POST signup
-    auth/login/route.js   -> POST login
-    auth/logout/route.js  -> POST logout
-    auth/me/route.js      -> GET current user
-    books/route.js        -> GET (list+filter), POST (create)
-    books/[id]/route.js   -> PUT (update), DELETE
-lib/
-  db.js                   -> Mongoose connection (cached)
-  auth.js                 -> JWT sign/verify + cookie helpers
-  api.js                  -> Client-side fetch wrapper
-models/
-  User.js                 -> User schema (bcrypt hashed password)
-  Book.js                 -> Book schema (title, author, tags, status)
-components/
-  Navbar, StatsCard, FilterBar, BookCard, BookModal, ConfirmDialog, AuthForm
-middleware.js             -> Protects /dashboard, redirects logged-in users away from /login & /signup
+shelf/
+├── app/
+│   ├── page.js                    # Landing page
+│   ├── login/page.js              # Login page
+│   ├── signup/page.js             # Signup page
+│   ├── dashboard/page.js          # Protected dashboard (main app)
+│   ├── layout.js                  # Root layout
+│   ├── globals.css                # Global styles + Tailwind
+│   └── api/
+│       ├── auth/
+│       │   ├── signup/route.js    # POST — create account
+│       │   ├── login/route.js     # POST — authenticate
+│       │   ├── logout/route.js    # POST — clear session
+│       │   └── me/route.js        # GET  — current user
+│       └── books/
+│           ├── route.js           # GET (list + filter) / POST (create)
+│           └── [id]/route.js      # PUT (update) / DELETE
+├── components/
+│   ├── Navbar.js
+│   ├── StatsCard.js
+│   ├── FilterBar.js
+│   ├── BookCard.js
+│   ├── BookModal.js               # Add/Edit form
+│   ├── ConfirmDialog.js           # Delete confirmation
+│   ├── AuthForm.js                # Shared login/signup form
+│   └── ToastProvider.js
+├── lib/
+│   ├── db.js                      # Cached Mongoose connection
+│   ├── auth.js                    # JWT sign/verify + cookie helpers
+│   └── api.js                     # Client-side fetch wrapper
+├── models/
+│   ├── User.js
+│   └── Book.js
+├── middleware.js                  # Route protection
+├── tailwind.config.js
+├── .env.example
+└── package.json
 ```
 
-## Kaise kaam karta hai (short)
+---
 
-- Signup/Login pe backend JWT bana ke `HttpOnly` cookie mein set karta hai — isliye client-side JS token ko touch nahi kar sakta (XSS se safe).
-- `middleware.js` sirf cookie ki presence check karta hai (Edge runtime ki limitation ki wajah se); real signature verification har protected API route ke andar (`getUserFromRequest`) hoti hai — yahi se asli security aati hai.
-- Har Book document `user` field se owner ke saath linked hai, aur har query (`GET`, `PUT`, `DELETE`) `user: payload.id` filter lagati hai — matlab koi bhi doosre ki books nahi dekh/edit/delete kar sakta.
-- Dashboard books ko client-side fetch karta hai, phir status/tag/search filters client-side hi apply hote hain (fast, no reload).
+## 🚀 Getting Started
 
-## Notes
+### Prerequisites
+- Node.js 18+
+- A MongoDB database (local or [MongoDB Atlas](https://www.mongodb.com/atlas) free tier)
 
-- Node.js 18+ recommended.
-- MongoDB Atlas free tier bhi chalega — bas IP whitelist mein `0.0.0.0/0` (dev ke liye) add karna.
+### Installation
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/<your-username>/shelf-book-manager.git
+cd shelf-book-manager
+
+# 2. Install dependencies
+npm install
+
+# 3. Set up environment variables
+cp .env.example .env
+```
+
+Edit `.env` with your values:
+
+```env
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/book-manager
+JWT_SECRET=your_long_random_secret_string
+COOKIE_NAME=bm_token
+```
+
+```bash
+# 4. Run the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🔑 API Reference
+
+| Method | Endpoint              | Description                        | Auth Required |
+|--------|------------------------|-------------------------------------|:--------------:|
+| POST   | `/api/auth/signup`    | Register a new user                | ❌ |
+| POST   | `/api/auth/login`     | Log in and receive session cookie  | ❌ |
+| POST   | `/api/auth/logout`    | Clear session cookie               | ✅ |
+| GET    | `/api/auth/me`        | Get current logged-in user         | ✅ |
+| GET    | `/api/books`          | List books (supports `?tag=` & `?status=` query params) | ✅ |
+| POST   | `/api/books`          | Add a new book                     | ✅ |
+| PUT    | `/api/books/:id`      | Update a book                      | ✅ |
+| DELETE | `/api/books/:id`      | Delete a book                      | ✅ |
+
+**Book Schema:**
+```json
+{
+  "title": "String (required)",
+  "author": "String (required)",
+  "tags": ["String"],
+  "status": "want-to-read | reading | completed",
+  "user": "ObjectId (owner reference)"
+}
+```
+
+---
+
+## 🔒 Security Notes
+
+- Passwords are never stored in plain text — hashed with bcrypt (10 salt rounds).
+- JWT is stored in an `HttpOnly`, `SameSite=Lax` cookie — inaccessible to client-side JavaScript.
+- `middleware.js` performs a lightweight cookie-presence check for route redirects (Edge runtime); **actual JWT signature verification happens inside every protected API route** (Node runtime), which is the real security boundary.
+- Every book query is scoped to `user: <current user id>` — users can never read, edit, or delete another user's books.
+
+---
+
+## 🗺️ Roadmap Ideas (not implemented yet)
+
+- [ ] Book cover image upload (Cloudinary)
+- [ ] Pagination / infinite scroll for large collections
+- [ ] Reading progress percentage
+- [ ] Export collection as CSV/PDF
+- [ ] Dark/light theme toggle
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+## 🙋 Author
+
+Built by **Mohammad Waris** — full-stack developer.
+
+If you find this project useful, consider giving it a ⭐ on GitHub!
