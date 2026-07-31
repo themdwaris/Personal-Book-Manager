@@ -88,7 +88,7 @@ export default function HomePage() {
       </section>
 
       <footer className="text-center text-xs text-slate-500 py-6">
-        Built with care for people who love books.
+        Built with ❤️ by Mohammad Waris, for people who love books.
       </footer>
     </main>
   );
